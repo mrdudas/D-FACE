@@ -114,6 +114,7 @@ p.box("c_usb", "<b>USB-C</b> (device)<br>a számítógép felé", 20, 900, 200, 
 p.box("c_eth", "<b>RJ45</b> 1 GbE<br>AES67 / RAVENNA / NMOS", 20, 1000, 200, 60, "conn")
 p.box("c_sd", "<b>SD kártya</b> (felvétel)<br>UHS-I, U3 / V30, exFAT", 20, 580, 200, 60, "conn")
 p.box("c_m2", "<b>M.2 E-key foglalat</b> (opcionális)<br>Wi-Fi + BT / BLE MIDI modul", 20, 500, 200, 60, "conn")
+p.box("c_usbh", "<b>USB-A host</b> (USB2)<br>MIDI kontrollerek", 20, 1180, 200, 50, "conn")
 p.box("c_fs", "<b>FS1 / FS2 + EXP</b><br>footswitch és expression pedál<br>2× TRS, automatikus felismerés", 20, 1090, 220, 70, "conn")
 p.box("rtc", "<b>RTC</b> (pl. PCF85063A)<br>gombelem / supercap, I2C", 600, 1090, 240, 50, "periph")
 
@@ -130,12 +131,12 @@ p.box("clk", "<b>Si5351A</b> media clock<br>12,288 / 24,576 MHz<br>PTP-vel hango
 
 # --- i.MX93 SoM ---
 p.cont("soc", "NXP i.MX93 – MYIR MYC-LMX9X SoM", 900, 90, 860, 1155, "soc")
-p.box("sai1", "<b>SAI1</b> (TDM master)<br>RX: 4 ch ← ADC<br>TX: 8 ch → DAC", 920, 140, 190, 90, "periph")
-p.box("sai3", "<b>SAI3</b> (TDM master)<br>TX: 8 ch → AES3 (RP2354)", 920, 260, 190, 70, "periph")
+p.box("sai1", "<b>SAI1</b> (TDM master, 3,3 V)<br>RXD0: 4 ch ← ADC<br>TXD0: 8 ch → DAC · MCLK be: A31", 920, 140, 190, 90, "periph")
+p.box("sai3", "<b>SAI3</b> (TDM master, 3,3 V)<br>TXD0: 8 ch → AES3 (RP2354)<br>GPIO2_IO16/17/21/26", 920, 260, 190, 70, "periph")
 p.box("usdhc", "<b>uSDHC2</b><br>SD 4 bit, UHS-I (ADMA)", 920, 580, 190, 60, "periph")
-p.box("sdio3", "<b>uSDHC3 + LPUART</b><br>Wi-Fi (SDIO) · BT (UART)", 920, 500, 190, 60, "periph")
-p.box("uart", "<b>LPUART</b><br>31 250 Bd (MIDI)", 920, 700, 190, 60, "periph")
-p.box("usb", "<b>USB OTG</b> (gadget)<br>UAC2 8×8 + CDC-ACM<br>+ USB-MIDI", 920, 880, 190, 80, "periph")
+p.box("sdio3", "<b>uSDHC3</b> (SD3, 1,8 V) + <b>LPUART5</b><br>Wi-Fi (SDIO) · BT (UART, RTS/CTS)", 920, 500, 190, 60, "periph")
+p.box("uart", "<b>LPUART7</b><br>31 250 Bd (MIDI)", 920, 700, 190, 60, "periph")
+p.box("usb", "<b>USB1</b> (gadget): UAC2 8×8<br>+ CDC-ACM + USB-MIDI<br><b>USB2</b> (host): MIDI kontroller", 920, 880, 190, 80, "periph")
 p.box("enet", "<b>ENET_QOS</b> 1 GbE<br>HW időbélyeg, TSN", 920, 990, 190, 60, "periph")
 p.box("edma", "<b>eDMA</b><br>SAI FIFO ↔ DDR ring<br>CPU nélkül", 1140, 140, 170, 90, "periph")
 p.box("ddr", "<b>LPDDR4</b> – közös pufferek<br>• ALSA DMA ringek (SAI1/SAI3/UAC2) → <b>mmap</b><br>"
@@ -158,9 +159,9 @@ p.box("m33", "<b>Cortex-M33 – front panel RTOS</b> (korai boot, Linux nélkül
              "<b>tápmenedzsment</b>: akku %, töltés, bekapcsoló gomb, rendezett leállás<br>"
              "footswitch / expression → MIDI mapper · <b>engine watchdog</b> (heartbeat → némító relék)",
        1180, 900, 560, 100, "m33")
-p.box("lpspi", "<b>LPSPI</b> + eDMA", 920, 1080, 190, 40, "periph")
-p.box("flexio", "<b>FlexIO</b> (WS2812)", 920, 1130, 190, 40, "periph")
-p.box("gpio", "<b>GPIO / I2C / ADC</b><br>enkóder, relék, NJW, pedálok", 920, 1180, 190, 50, "periph")
+p.box("lpspi", "<b>LPSPI7</b> + eDMA", 920, 1080, 190, 40, "periph")
+p.box("flexio", "<b>FlexIO1</b> [10, 11, 13] (WS2812)", 920, 1130, 190, 40, "periph")
+p.box("gpio", "<b>GPIO / LPI2C3 / ADC</b><br>enkóder, NJW · 2× PCA9555 (relék)", 920, 1180, 190, 50, "periph")
 p.box("emmc", "<b>eMMC</b><br>rootfs A/B · NAM modellek · IR-ek · presetek", 1340, 1040, 400, 60, "mem")
 
 # --- right side: RP2354 / DAC / outputs / front panel ---
@@ -201,6 +202,7 @@ p.e("e13", "dac", "hp", "HP L/R", "sig", "exitX=1;exitY=0.8;entryX=0;entryY=0.5;
 p.e("e21", "dac", "reamp", "ch7", "sig", "exitX=1;exitY=0.95;entryX=0;entryY=0.5;", [(2087, 186), (2087, 452)])
 p.e("w1", "c_m2", "sdio3", "SDIO + UART", "dig2")
 p.e("w2", "sdio3", "lx", "Wi-Fi / BLE", "dig2", "exitX=1;exitY=0.25;entryX=0;entryY=0.35;", [(1172, 515), (1172, 502)])
+p.e("u2", "c_usbh", "usb", "USB2", "dig2", "exitX=1;exitY=0.5;entryX=0.5;entryY=1;", [(250, 1205), (250, 975), (1015, 975)])
 p.e("f1", "c_fs", "gpio", "GPIO + ADC", "ctl", "exitX=1;exitY=0.5;entryX=0;entryY=0.85;", [(560, 1125), (560, 1222)])
 p.e("f2", "rtc", "gpio", "I2C", "ctl2", "exitX=1;exitY=0.5;entryX=0;entryY=0.6;", [(870, 1115), (870, 1210)])
 p.e("e14", "rp", "xlr", "4× AES3", "sig", "exitX=1;exitY=0.3;entryX=0.5;entryY=1;")
@@ -255,17 +257,17 @@ p.note("zc", "<b>Zero-copy jelút – szabályok</b><br>"
              "a Si5351 a PTP-hez hangolva.<br>"
              "6. Az RT magot csak redukált adat hagyja el (mérők, RTA): lock-free SPSC ring → core 0 → RPMsg → M33.",
        20, 1310, 860, 260)
-p.note("todo", "<b>Ellenőrizendő</b><br>"
-               "• SAI példányok és adatsávok (lane) kivezetése, TDM8 @ 96 kHz (24,576 MHz BCLK)<br>• 2× NJW1195A közös 3-wire buszon: ADR0 címzés (adatlap)<br>"
-               "• FlexIO lábak a WS2812-höz (alternatíva: RP2354 PIO)<br>"
+p.note("todo", "<b>Ellenőrizendő</b> (lábkiosztás: Design/MYC-LMX9X-pin-allocation.md)<br>"
+               "✓ SAI1 1 TX + 1 RX lane (3,3 V), SAI3 TX, uSDHC2/3, 4× ADC, USB1 + USB2 – a modulon kivezetve<br>"
+               "✓ BSP 6.12.49: f_uac2, f_midi, ACM be; tlv320adcx140 és serial-generic a forrásban megvan<br>"
+               "• Kernel config: PREEMPT_RT, CPU_ISOLATION, NO_HZ_FULL, TLV320ADCX140, SERIAL_GENERIC, PCF85063<br>"
+               "• SAI1/SAI3 MCLK bemenetként (RM); TDM8 @ 96 kHz (24,576 MHz BCLK)<br>"
+               "• GPIO2 bank megosztása M33 és Linux között (RDC), vagy a Linux lábak más bankra<br>"
+               "• 2× NJW1195A közös 3-wire buszon: ADR0 címzés (adatlap)<br>"
                "• M33 korai boot a flash.bin-ből, kijelző Linux nélkül<br>"
-               "• BSP kernelverzió: TLV320ADC5140 driver (tlv320adcx140), snd-serial-generic, PREEMPT_RT<br>"
-               "• USB OTG device mód és a VBUS-érzékelés a hordozópanelen<br>"
-               "• uSDHC3 + UART a Wi-Fi/BT modulhoz (M.2 E-key), modul-driver a BSP-ben (pl. NXP IW612)<br>"
-               "• DAC ch7/ch8 szabad: re-amp OUT (ch7), ch8 tartalék<br>"
-               "• SD foglalat a hordozópanelen (uSDHC2, UHS-I 1,8 V jelszint), kártyaérzékelés<br>"
-               "• Teljes áramfelvétel mérése akkuról (becslés: 5–8 W átlag)<br>"
-               "• NAM benchmark: nano / feather / lite / A2 egy A55 magon",
+               "• Wi-Fi/BT modul driver a BSP-ben (pl. NXP IW612)<br>"
+               "• Teljes áramfelvétel akkuról (modul: 0,7–1,25 W MYIR szerint, NAM nélkül)<br>"
+               "• NAM benchmark: nano / feather / lite / A2 egy A55 magon (1,7 GHz)",
        900, 1310, 520, 180, "warn")
 legend(p, 1450, 1310)
 p.note("pwn", "<b>Akku és tápmenedzsment</b><br>• Az M33 kezeli (always-on): akku %, töltés állapota a kijelzőn, bekapcsoló gomb.<br>• Alacsony töltöttségnél figyelmeztet; a küszöbnél RPMsg-n leállítja a felvételt (az SD fájl lezárva), majd Linux shutdown, végül táp ki.<br>• Akku módban: WS2812 fényerő-limit, ENET PHY ki, ha nincs link, fantom csak a bekapcsolt csatornákon, CPU frekvencia-skálázás, ha a NAM nem fut.<br>• Becslés: 5–8 W (SoM 1,5–2,5 W, analóg + 4× fantom kb. 3 W, LED és kijelző kb. 1 W) → 49 Wh-ból kb. 6–9 óra; mérendő.<br>• Zaj: töltés közben is mérni a mic bemenetek zajpadlóját. Biztonság: NTC, JEITA töltés, cellavédelem, biztosíték; &lt;100 Wh (repülőn vihető).", 1800, 1310, 560, 240, "power")

@@ -7,3 +7,6 @@ release/
 __pycache__/
 # IDE state
 .mrs/
+
+# MYIR MYC-LMX9X vendor files (datasheets, BSP, images; ~12 GB) – local only
+docs/my/
